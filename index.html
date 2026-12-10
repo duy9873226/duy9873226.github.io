@@ -15,7 +15,7 @@
     button:focus-visible { outline:3px solid #d26d48; outline-offset:3px; }
     .app { min-height:100vh; display:flex; flex-direction:column; background-image:radial-gradient(#d8e3d6 0.8px, transparent 0.8px); background-size:20px 20px; }
     .topbar { height:76px; padding:0 6%; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); background:var(--paper); }
-    .brand { display:flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; }
+    .brand { display:flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; color:inherit; text-decoration:none; }.brand:focus-visible { outline:3px solid #d26d48; outline-offset:3px; }
     .brand-mark { width:30px; height:30px; display:grid; grid-template-columns:repeat(2,1fr); gap:3px; transform:rotate(-8deg); }
     .brand-mark i { background:var(--green); border-radius:2px; }
     .brand-mark i:nth-child(2) { background:var(--orange); }.brand-mark i:nth-child(3) { background:var(--yellow); }
@@ -52,7 +52,7 @@
     .board-bottom { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:20px; flex-wrap:wrap; }
     .pagination { display:flex; align-items:center; gap:12px; }.pagination button { width:36px; height:36px; border:1px solid var(--line); background:transparent; border-radius:4px; font-size:18px; }.pagination button:disabled { opacity:.3; cursor:default; }
     .question-layout { display:grid; grid-template-columns:.7fr 1.3fr; gap:9%; align-items:start; }
-    .question-side { padding-top:8px; }.question-number { font:700 100px 'Space Grotesk',sans-serif; line-height:1; color:var(--green); margin:28px 0 15px; }.question-side .secondary { margin-top:32px; }
+    .question-side { padding-top:8px; }.question-number { font:700 100px 'Space Grotesk',sans-serif; line-height:1; color:var(--green); margin:28px 0 15px; }.question-side .secondary { margin-top:32px; }.question-side .secondary { margin-top:32px; }
     .timer { display:flex; align-items:baseline; gap:8px; margin-top:20px; font:700 32px 'Space Grotesk',sans-serif; font-variant-numeric:tabular-nums; }.timer span { font:700 11px 'DM Sans',sans-serif; text-transform:uppercase; color:#718579; }.timer.expiring { color:#a7462b; }
     .question-main { border-top:2px solid var(--ink); padding-top:30px; }.question-main h2 { font-size:clamp(30px, 3rem, 46px); line-height:1.15; margin:16px 0 30px; }
     .answers { display:grid; gap:10px; }.answer { width:100%; min-height:70px; border:1px solid var(--line); border-radius:4px; background:rgba(255,255,255,.55); color:var(--ink); text-align:left; padding:12px 18px; display:flex; align-items:center; gap:18px; font-weight:600; }.answer:not(:disabled):hover { border-color:var(--green); background:var(--mint); }.answer:disabled { cursor:default; }.answer.correct { background:#c8e8d8; border-color:var(--green); }.answer.incorrect { background:#f6d8ca; border-color:#c96e50; }
@@ -67,7 +67,7 @@
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Merry Christmas</div>
+    <a class="brand" id="home" href="#welcome"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Merry Christmas</a>
     <div class="top-label">Xứ Đoàn Carolo Arcutis</div>
   </header>
   <main>
@@ -94,6 +94,7 @@
     <section class="screen" id="question-screen" hidden>
       <div class="question-layout">
         <div class="question-side"><div class="eyebrow">Câu hỏi của bạn</div><div class="question-number" id="question-number"></div><p class="muted" id="question-instruction">Chọn một câu trả lời.</p><div class="timer" id="timer"><strong id="time-left">30</strong><span>giây</span></div><button class="secondary" id="back">&#8592; Quay lại bảng</button></div>
+        <div class="question-main"><div class="eyebrow" id="question-eyebrow">Think it through</div><h2 id="question-text"></h2><div class="answers" id="answers"></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div><div class="question-actions"><button class="primary" id="begin">Begin</button><button class="primary" id="mark-text-done" hidden>Mark as done</button></div></div>
       </div>
     </section>
   </main>
@@ -102,7 +103,7 @@
 <script>
   // Correct answers use zero-based indexes: 0 is A, 1 is B, and so on.
   // The final eight entries are text pages; opening one marks it done.
-  const questions = [
+  const questionBank = [
     { question: 'Thiên Chúa muốn điều gì cho các dân tộc?', options: ['Mỗi dân tộc sống riêng biệt.', 'Các dân tộc được tập hợp để sống hạnh phúc với Ngài.', 'Chỉ dân Ít-ra-en được yêu thương.', 'Các dân tộc tự tìm con đường riêng.'], answer: 1 },
     { question: 'Thiên Chúa đã chọn dân Ít-ra-en để làm gì?', options: ['Làm dấu chỉ và khí cụ loan báo vinh quang của Ngài.', 'Trở thành dân tộc giàu có nhất.', 'Cai trị tất cả các dân tộc khác.', 'Sống tách biệt với mọi người.'], answer: 0 },
     { question: 'Khi được Thiên Chúa gọi, ông Áp-ra-ham đã làm gì?', options: ['Từ chối vì sợ khó khăn', 'Ở lại quê hương', 'Tin tưởng và lên đường theo lời Chúa', 'Xin làm vua'], answer: 2 },
@@ -143,10 +144,13 @@
 
   const pageSize = 36;
   const sessionStorageKey = 'question-grid-session';
+  let questions = questionBank.slice();
+  let questionOrder = questionBank.map((_, index) => index);
   const responses = new Map();
   const completedTextPages = new Set();
   let page = 0;
   let current = 0;
+  let activeScreen = 'welcome';
   let timerId = null;
   let deadline = 0;
   let acceptingAnswer = false;
@@ -157,15 +161,27 @@
     byId('session-status').textContent = message;
   }
 
+  function randomlySwapQuestions() {
+    questionOrder = questionBank.map((_, index) => index);
+    for (let index = questionOrder.length - 1; index > 0; index--) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [questionOrder[index], questionOrder[swapIndex]] = [questionOrder[swapIndex], questionOrder[index]];
+    }
+    questions = questionOrder.map(index => questionBank[index]);
+  }
+
   function saveSession() {
     try {
       localStorage.setItem(sessionStorageKey, JSON.stringify({
         version: 1,
         responses: [...responses],
         completedTextPages: [...completedTextPages],
-        page
+        questionOrder,
+        page,
+        screen: activeScreen,
+        current,
+        timerRunning: acceptingAnswer
       }));
-      setSessionStatus('Đã lưu tiến trình trên thiết bị này.');
       return true;
     } catch (error) {
       setSessionStatus('Không thể lưu tiến trình. Hãy kiểm tra dung lượng lưu trữ của trình duyệt.');
@@ -176,11 +192,23 @@
   function restoreSession() {
     try {
       const saved = localStorage.getItem(sessionStorageKey);
-      if (!saved) return;
+      if (!saved) {
+        randomlySwapQuestions();
+        return;
+      }
       const session = JSON.parse(saved);
       if (session.version !== 1 || !Array.isArray(session.responses) ||
           !Array.isArray(session.completedTextPages) || !Number.isInteger(session.page)) {
         throw new Error('Invalid saved session');
+      }
+      const validQuestionOrder = Array.isArray(session.questionOrder) &&
+        session.questionOrder.length === questionBank.length &&
+        new Set(session.questionOrder).size === questionBank.length &&
+        session.questionOrder.every(index =>
+          Number.isInteger(index) && index >= 0 && index < questionBank.length);
+      if (validQuestionOrder) {
+        questionOrder = session.questionOrder.slice();
+        questions = questionOrder.map(index => questionBank[index]);
       }
       session.responses.forEach(([index, answer]) => {
         if (Number.isInteger(index) && index >= 0 && index < questions.length &&
@@ -200,6 +228,24 @@
       if (responses.size || completedTextPages.size) {
         byId('start').firstChild.textContent = 'Tiếp tục';
         setSessionStatus('Đã khôi phục tiến trình đã lưu trên thiết bị này.');
+      }
+      const savedScreen = ['welcome', 'board-screen', 'question-screen'].includes(session.screen)
+        ? session.screen
+        : responses.size || completedTextPages.size ? 'board-screen' : 'welcome';
+      current = Number.isInteger(session.current) && session.current >= 0 && session.current < questions.length
+        ? session.current
+        : 0;
+      if (savedScreen === 'question-screen') {
+        if (questions[current].type === 'text') {
+          openTextPage(current);
+        } else {
+          openQuestion(current);
+          if (session.timerRunning && !responses.has(current)) beginQuestion();
+        }
+      } else if (savedScreen === 'board-screen') {
+        renderBoard();
+      } else {
+        showScreen('welcome');
       }
     } catch (error) {
       responses.clear();
@@ -226,7 +272,7 @@
       byId('feedback').classList.add('wrong');
       byId('begin').textContent = 'Try again';
       byId('begin').hidden = false;
-      byId('question-board').hidden = false;
+      saveSession();
     }
   }
 
@@ -241,14 +287,16 @@
     byId('feedback').textContent = '';
     byId('feedback').classList.remove('wrong');
     byId('begin').hidden = true;
-    byId('question-board').hidden = true;
     updateTimer();
     timerId = setInterval(updateTimer, 200);
+    saveSession();
   }
 
   function showScreen(id) {
     screens.forEach(screen => { byId(screen).hidden = screen !== id; });
+    activeScreen = id;
     window.scrollTo(0, 0);
+    saveSession();
   }
 
   function renderBoard() {
@@ -330,7 +378,6 @@
       byId('feedback').classList.remove('wrong');
       byId('begin').textContent = '30s bắt đầu';
       byId('begin').hidden = false;
-      byId('question-board').hidden = true;
     }
     showScreen('question-screen');
   }
@@ -350,7 +397,6 @@
     byId('feedback').classList.remove('wrong');
     byId('begin').hidden = true;
     byId('mark-text-done').hidden = isDone;
-    byId('question-board').hidden = false;
     showScreen('question-screen');
   }
 
@@ -371,17 +417,20 @@
       }
     });
     const correct = responses.get(index) === question.answer;
-    byId('feedback').textContent = correct ? 'That is correct!' : `Not quite. The answer is ${String.fromCharCode(65 + question.answer)}.`;
+    byId('feedback').textContent = correct ? 'Chính xác !!!' : `Sai rồi. Câu trả lời là ${String.fromCharCode(65 + question.answer)}.`;
     byId('feedback').classList.toggle('wrong', !correct);
     byId('begin').hidden = true;
-    byId('question-board').hidden = false;
   }
 
+  byId('home').addEventListener('click', event => {
+    event.preventDefault();
+    stopTimer();
+    showScreen('welcome');
+  });
   byId('start').addEventListener('click', renderBoard);
   byId('begin').addEventListener('click', beginQuestion);
   byId('mark-text-done').addEventListener('click', markTextPageDone);
   byId('back').addEventListener('click', renderBoard);
-  byId('question-board').addEventListener('click', renderBoard);
   byId('save-session').addEventListener('click', saveSession);
   byId('previous-page').addEventListener('click', () => { page--; saveSession(); renderBoard(); });
   byId('next-page').addEventListener('click', () => { page++; saveSession(); renderBoard(); });
