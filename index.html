@@ -89,7 +89,7 @@
         <div class="stats"><div class="stat"><strong id="answered-count">0</strong><span>Đã trả lời</span></div><div class="stat"><strong id="score">0</strong><span>Đúng</span></div></div>
       </div>
       <div class="board" id="board" aria-label="Questions"></div>
-      <div class="board-bottom"><button class="secondary" id="reset">Bắt đầu lại</button><div class="pagination" id="pagination" hidden><button id="previous-page" aria-label="Previous page">&#8592;</button><span class="muted" id="page-label"></span><button id="next-page" aria-label="Next page">&#8594;</button></div><span class="muted">Các ô đã trả lời có màu xanh đậm.</span></div>
+      <div class="board-bottom"><div><button class="secondary" id="save-session">Lưu tiến trình</button> <button class="secondary" id="reset">Bắt đầu lại</button></div><div class="pagination" id="pagination" hidden><button id="previous-page" aria-label="Previous page">&#8592;</button><span class="muted" id="page-label"></span><button id="next-page" aria-label="Next page">&#8594;</button></div><span class="muted" id="session-status" role="status" aria-live="polite">Tiến trình được lưu trên thiết bị này.</span><span class="muted">Các ô đã trả lời có màu xanh đậm.</span></div>
     </section>
     <section class="screen" id="question-screen" hidden>
       <div class="question-layout">
@@ -143,6 +143,7 @@
   ];
 
   const pageSize = 36;
+  const sessionStorageKey = 'question-grid-session';
   const responses = new Map();
   const completedTextPages = new Set();
   let page = 0;
@@ -152,6 +153,62 @@
   let acceptingAnswer = false;
   const byId = id => document.getElementById(id);
   const screens = ['welcome', 'board-screen', 'question-screen'];
+
+  function setSessionStatus(message) {
+    byId('session-status').textContent = message;
+  }
+
+  function saveSession() {
+    try {
+      localStorage.setItem(sessionStorageKey, JSON.stringify({
+        version: 1,
+        responses: [...responses],
+        completedTextPages: [...completedTextPages],
+        page
+      }));
+      setSessionStatus('Đã lưu tiến trình trên thiết bị này.');
+      return true;
+    } catch (error) {
+      setSessionStatus('Không thể lưu tiến trình. Hãy kiểm tra dung lượng lưu trữ của trình duyệt.');
+      return false;
+    }
+  }
+
+  function restoreSession() {
+    try {
+      const saved = localStorage.getItem(sessionStorageKey);
+      if (!saved) return;
+      const session = JSON.parse(saved);
+      if (session.version !== 1 || !Array.isArray(session.responses) ||
+          !Array.isArray(session.completedTextPages) || !Number.isInteger(session.page)) {
+        throw new Error('Invalid saved session');
+      }
+      session.responses.forEach(([index, answer]) => {
+        if (Number.isInteger(index) && index >= 0 && index < questions.length &&
+            questions[index].type !== 'text' && Number.isInteger(answer) &&
+            answer >= 0 && answer < questions[index].options.length) {
+          responses.set(index, answer);
+        }
+      });
+      session.completedTextPages.forEach(index => {
+        if (Number.isInteger(index) && index >= 0 && index < questions.length &&
+            questions[index].type === 'text') {
+          completedTextPages.add(index);
+        }
+      });
+      const lastPage = Math.ceil(questions.length / pageSize) - 1;
+      page = Math.min(Math.max(session.page, 0), lastPage);
+      if (responses.size || completedTextPages.size) {
+        byId('start').firstChild.textContent = 'Tiếp tục';
+        setSessionStatus('Đã khôi phục tiến trình đã lưu trên thiết bị này.');
+      }
+    } catch (error) {
+      responses.clear();
+      completedTextPages.clear();
+      page = 0;
+      setSessionStatus('Không thể khôi phục tiến trình đã lưu. Tiến trình mới sẽ bắt đầu.');
+    }
+  }
 
   function stopTimer() {
     clearInterval(timerId);
@@ -261,6 +318,7 @@
         if (!acceptingAnswer) return;
         if (Date.now() >= deadline) { updateTimer(); return; }
         responses.set(index, optionIndex);
+        saveSession();
         stopTimer();
         showAnswer(index);
       });
@@ -299,6 +357,7 @@
 
   function markTextPageDone() {
     completedTextPages.add(current);
+    saveSession();
     byId('feedback').textContent = 'Marked as done.';
     byId('mark-text-done').hidden = true;
   }
@@ -324,9 +383,24 @@
   byId('mark-text-done').addEventListener('click', markTextPageDone);
   byId('back').addEventListener('click', renderBoard);
   byId('question-board').addEventListener('click', renderBoard);
-  byId('previous-page').addEventListener('click', () => { page--; renderBoard(); });
-  byId('next-page').addEventListener('click', () => { page++; renderBoard(); });
-  byId('reset').addEventListener('click', () => { if (confirm('Start over and clear all answers?')) { responses.clear(); page = 0; renderBoard(); } });
+  byId('save-session').addEventListener('click', saveSession);
+  byId('previous-page').addEventListener('click', () => { page--; saveSession(); renderBoard(); });
+  byId('next-page').addEventListener('click', () => { page++; saveSession(); renderBoard(); });
+  byId('reset').addEventListener('click', () => {
+    if (!confirm('Start over and clear all answers?')) return;
+    responses.clear();
+    completedTextPages.clear();
+    page = 0;
+    try {
+      localStorage.removeItem(sessionStorageKey);
+      setSessionStatus('Đã xóa tiến trình đã lưu.');
+    } catch (error) {
+      setSessionStatus('Không thể xóa tiến trình khỏi bộ nhớ trình duyệt.');
+    }
+    byId('start').firstChild.textContent = 'Yooooooo';
+    renderBoard();
+  });
+  restoreSession();
 </script>
 </body>
 </html>
