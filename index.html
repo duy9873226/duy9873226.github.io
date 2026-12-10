@@ -1,707 +1,332 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-   <meta charset="UTF-8">
-   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <meta name="author" content="NextGenerationDev">
-   <title>Wedding, Wedding Planer & Event HTML Template</title>
-   <!--Favicon img-->
-   <link rel="shortcut icon" href="assets/img/favicon/favicon.png">
-   <!--Bootstarp min css-->
-   <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-   <!--Bootstarp map css-->
-   <link rel="stylesheet" href="assets/css/bootstrap.css.map">
-   <!--Owl Carousel css-->
-   <link rel="stylesheet" href="assets/css/owl.min.css">
-   <!--Owl Carousel Theme css-->
-   <link rel="stylesheet" href="assets/css/owl.theme.default.min.css">
-   <!--All min css-->
-   <link rel="stylesheet" href="assets/css/all.min.css">
-   <!--Animate css-->
-   <link rel="stylesheet" href="assets/css/animate.css">
-   <!--Magnific popup css-->
-   <link rel="stylesheet" href="assets/css/magnific-popup.css">
-   <!--Swiper min css-->
-   <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
-   <!--main css-->
-   <link rel="stylesheet" href="assets/css/main.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Question Grid</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+    :root {--blue:#B4CBF0; --ink:#172d2a; --green:#245c4e; --mint:#c8e8d8; --paper:#f6f6ed; --yellow:#f4d45c; --orange:#ec8b65; --line:#b7c8bb; }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:'DM Sans',sans-serif; }
+    button { font:inherit; cursor:pointer; }
+    button:focus-visible { outline:3px solid #d26d48; outline-offset:3px; }
+    .app { min-height:100vh; display:flex; flex-direction:column; background-image:radial-gradient(#d8e3d6 0.8px, transparent 0.8px); background-size:20px 20px; }
+    .topbar { height:76px; padding:0 6%; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); background:var(--paper); }
+    .brand { display:flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; }
+    .brand-mark { width:30px; height:30px; display:grid; grid-template-columns:repeat(2,1fr); gap:3px; transform:rotate(-8deg); }
+    .brand-mark i { background:var(--green); border-radius:2px; }
+    .brand-mark i:nth-child(2) { background:var(--orange); }.brand-mark i:nth-child(3) { background:var(--yellow); }
+    .top-label, .eyebrow, .footer { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0; }
+    .top-label { color:#6b8176; }
+    main { flex:1; width:min(1200px,88%); margin:auto; padding:50px 0; display:flex; align-items:center; }
+    .screen { width:100%; } .screen[hidden] { display:none; }
+    .welcome { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:8%; }
+    .eyebrow { display:flex; align-items:center; gap:10px; color:var(--green); }
+    .eyebrow::before { content:''; width:27px; height:2px; background:var(--orange); }
+    h1,h2,h3,p { margin:0; }
+    h1,h2 { font-family:'Space Grotesk',sans-serif; letter-spacing:0; }
+    h1 { font-size:clamp(50px, 7rem, 96px); line-height:.97; margin:24px 0; }
+    h1 span { color:var(--green); }
+    .intro { max-width:410px; font-size:18px; line-height:1.6; color:#526a5e; }
+    .primary, .secondary { border:0; min-height:52px; padding:0 22px; border-radius:4px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:18px; }
+    .primary { color:white; background:var(--green); }.primary:hover { background:#173f35; }
+    .secondary { background:transparent; color:var(--ink); border:1px solid var(--line); }.secondary:hover { background:#e9efe5; }
+    .start { margin-top:34px; }
+    .welcome-art { position:relative; min-height:430px; display:grid; place-items:center; }
+    .art-disc { width:min(100%,420px); aspect-ratio:1; border-radius:50%; background:var(--mint); display:grid; place-items:center; }
+    .art-grid { width:68%; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; transform:rotate(-8deg); }
+    .art-grid span { aspect-ratio:1; display:grid; place-items:center; background:var(--paper); border:1px solid var(--ink); border-radius:5px; font:700 29px 'Space Grotesk',sans-serif; box-shadow:3px 4px 0 var(--ink); }
+    .art-grid span:nth-child(2),.art-grid span:nth-child(6) { background:var(--yellow); }.art-grid span:nth-child(4),.art-grid span:nth-child(9) { background:var(--orange); }.art-grid span:nth-child(7) { background:var(--green); color:white; }
+    .art-note { position:absolute; right:0; bottom:11%; background:var(--blue); border:1px solid var(--ink); padding:14px 18px; transform:rotate(5deg); font:700 14px 'Space Grotesk',sans-serif; }
+    .screen-head { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:28px; }
+    .screen-head h2 { font-size:clamp(32px, 3rem, 48px); line-height:1.05; margin-top:12px; }
+    .muted { color:#647b6f; font-size:14px; line-height:1.5; }
+    .stats { display:flex; gap:30px; flex-shrink:0; }.stat strong { display:block; font:700 25px 'Space Grotesk',sans-serif; }.stat span { color:#718579; font-size:11px; text-transform:uppercase; font-weight:700; }
+    .board { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; }
+    .tile { aspect-ratio:1.55; border:0; border-radius:12px; background:#edf2e8; color:var(--ink); text-align:left; padding:14px; display:flex; flex-direction:column; justify-content:space-between; transition:transform .15s,background .15s; }
+    .tile:hover { background:var(--mint); transform:translateY(-3px); }.tile.done { background:var(--green); color:white; }.tile.done:hover { background:#337460; }
+    .tile-num { font:700 22px 'Space Grotesk',sans-serif; }.tile-symbol { align-self:end; font-size:16px; }
+    .board-bottom { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:20px; flex-wrap:wrap; }
+    .pagination { display:flex; align-items:center; gap:12px; }.pagination button { width:36px; height:36px; border:1px solid var(--line); background:transparent; border-radius:4px; font-size:18px; }.pagination button:disabled { opacity:.3; cursor:default; }
+    .question-layout { display:grid; grid-template-columns:.7fr 1.3fr; gap:9%; align-items:start; }
+    .question-side { padding-top:8px; }.question-number { font:700 100px 'Space Grotesk',sans-serif; line-height:1; color:var(--green); margin:28px 0 15px; }.question-side .secondary { margin-top:32px; }
+    .timer { display:flex; align-items:baseline; gap:8px; margin-top:20px; font:700 32px 'Space Grotesk',sans-serif; font-variant-numeric:tabular-nums; }.timer span { font:700 11px 'DM Sans',sans-serif; text-transform:uppercase; color:#718579; }.timer.expiring { color:#a7462b; }
+    .question-main { border-top:2px solid var(--ink); padding-top:30px; }.question-main h2 { font-size:clamp(30px, 3rem, 46px); line-height:1.15; margin:16px 0 30px; }
+    .answers { display:grid; gap:10px; }.answer { width:100%; min-height:70px; border:1px solid var(--line); border-radius:4px; background:rgba(255,255,255,.55); color:var(--ink); text-align:left; padding:12px 18px; display:flex; align-items:center; gap:18px; font-weight:600; }.answer:not(:disabled):hover { border-color:var(--green); background:var(--mint); }.answer:disabled { cursor:default; }.answer.correct { background:#c8e8d8; border-color:var(--green); }.answer.incorrect { background:#f6d8ca; border-color:#c96e50; }
+    .answer-letter { width:36px; height:36px; flex:none; display:grid; place-items:center; background:var(--paper); border:1px solid var(--line); border-radius:3px; font:700 14px 'Space Grotesk',sans-serif; }
+    .feedback { min-height:55px; padding-top:17px; font-weight:700; color:var(--green); }.feedback.wrong { color:#a7462b; }
+    .question-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    .footer { width:88%; max-width:1200px; margin:0 auto; padding:22px 0; border-top:1px solid var(--line); display:flex; justify-content:space-between; color:#778a7d; }
+    @media (max-width:700px) { .topbar { height:64px; }.top-label { display:none; } main { padding:38px 0; align-items:flex-start; }.welcome { grid-template-columns:1fr; gap:20px; }.welcome-art { min-height:260px; }.art-disc { width:260px; }.art-grid { gap:7px; }.art-grid span { font-size:22px; }.art-note { right:5%; bottom:5%; }.screen-head { align-items:start; flex-direction:column; }.board { gap:6px; }.tile { aspect-ratio:1; padding:7px; }.tile-num { font-size:16px; }.tile-symbol { font-size:12px; }.question-layout { grid-template-columns:1fr; gap:30px; }.question-side { display:flex; align-items:center; gap:15px; flex-wrap:wrap; }.question-side .eyebrow { width:100%; }.question-number { font-size:52px; margin:0; }.question-side .secondary { margin:0 0 0 auto; }.question-main h2 { font-size:30px; }.footer { font-size:10px; } }
+    @media (max-width:380px) { .tile { padding:4px; }.tile-num { font-size:14px; }.tile-symbol { font-size:10px; } }
+  </style>
 </head>
 <body>
-
-<!--==== Header Section Here ======= -->
-<header class="header-section">
-   <div class="container">
-      <div class="header-wrapper">
-         <div class="logo-menu">
-            <a href="index.html" class="logo">
-               <img src="assets/img/logo/logo1.png" alt="img">
-            </a>
-         </div>
-         <div class="header-bar d-lg-none">
-            <span></span>
-            <span></span>
-            <span></span>
-         </div>
-         <ul class="main-menu">
-            <li class="active">
-               <a href="index.html">Home</a>
-            </li>
-            <li>
-               <a href="about.html">About</a>
-            </li>
-            <li>
-               <a href="#0">Service <i class="fas fa-chevron-down"></i></a>
-               <ul class="sub-menu">
-                  <li class="subtwohober">
-                     <a href="service.html">
-                        <span>Service</span>
-                     </a>
-                  </li>
-                  <li class="subtwohober">
-                     <a href="service-single.html">
-                        <span>Service Single</span>
-                     </a>
-                  </li>
-               </ul>
-            </li>
-            <li>
-               <a href="story.html">Our story</a>
-            </li>
-            <li>
-               <a href="#0">Pages <i class="fas fa-chevron-down"></i></a>
-               <ul class="sub-menu">
-                  <li class="subtwohober">
-                     <a href="event.html">
-                        <span>Our event</span>
-                     </a>
-                  </li>
-                  <li class="subtwohober">
-                     <a href="gallery.html">
-                        <span>Gallery</span>
-                     </a>
-                  </li>
-                  <li class="subtwohober">
-                     <a href="error.html">
-                        <span>Error 404</span>
-                     </a>
-                  </li>
-               </ul>
-            </li>
-            <li>
-               <a href="#0">Blog <i class="fas fa-chevron-down"></i></a>
-               <ul class="sub-menu">
-                  <li class="subtwohober">
-                     <a href="blog.html">
-                        <span>Blog</span>
-                     </a>
-                  </li>
-                  <li class="subtwohober">
-                     <a href="blog-single.html">
-                        <span>Blog Single</span>
-                     </a>
-                  </li>
-               </ul>
-            </li>
-            <li>
-               <a href="contact.html">Contact</a>
-            </li>
-        </ul>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Merry Christmas</div>
+    <div class="top-label">Xứ Đoàn Carolo Arcutis</div>
+  </header>
+  <main>
+    <section class="screen welcome" id="welcome">
+      <div>
+        <div class="eyebrow">Rung Chuông Vàng</div>
+        <h1>Ôn Tập<br>Thiếu 1</h1>
+        <p class="intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. </p>
+        <button class="primary start" id="start">Yooooooo<span aria-hidden="true">&#8599;</span></button>
       </div>
-   </div>
-</header>
-<!--==== Header Section End ======= -->
-
-<!--==== Scroll-Up Section Here ======= -->
-<div class="scroll-up">
-   <svg class="scroll-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
-      <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
-   </svg>
+      <div class="welcome-art" aria-hidden="true">
+        <div class="art-disc"><div class="art-grid"><span>01</span><span>?</span><span>03</span><span>?</span><span>05</span><span>06</span><span>?</span><span>08</span><span>?</span></div></div>
+        <div class="art-note">&#10024;&#10024;&#10024;&#10024;&#10024;&#10024;</div>
+      </div>
+    </section>
+    <section class="screen" id="board-screen" hidden>
+      <div class="screen-head">
+        <div><div class="eyebrow">Lorem ipsum dolor sit amet</div><h2>Chọn câu hỏi tiếp theo</h2><p class="muted">Mỗi ô đều có một câu hỏi đang chờ bạn.</p></div>
+        <div class="stats"><div class="stat"><strong id="answered-count">0</strong><span>Đã trả lời</span></div><div class="stat"><strong id="score">0</strong><span>Đúng</span></div></div>
+      </div>
+      <div class="board" id="board" aria-label="Questions"></div>
+      <div class="board-bottom"><button class="secondary" id="reset">Bắt đầu lại</button><div class="pagination" id="pagination" hidden><button id="previous-page" aria-label="Previous page">&#8592;</button><span class="muted" id="page-label"></span><button id="next-page" aria-label="Next page">&#8594;</button></div><span class="muted">Các ô đã trả lời có màu xanh đậm.</span></div>
+    </section>
+    <section class="screen" id="question-screen" hidden>
+      <div class="question-layout">
+        <div class="question-side"><div class="eyebrow">Câu hỏi của bạn</div><div class="question-number" id="question-number"></div><p class="muted" id="question-instruction">Chọn một câu trả lời.</p><div class="timer" id="timer"><strong id="time-left">30</strong><span>giây</span></div><button class="secondary" id="back">&#8592; Quay lại bảng</button></div>
+        <div class="question-main"><div class="eyebrow" id="question-eyebrow">Think it through</div><h2 id="question-text"></h2><div class="answers" id="answers"></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div><div class="question-actions"><button class="primary" id="begin">Begin</button><button class="primary" id="mark-text-done" hidden>Mark as done</button><button class="secondary" id="question-board" hidden>Back to grid</button></div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><span>Lorem ipsum dolor sit amet</span><span>Lorem ipsum dolor sit amet</span></footer>
 </div>
-<!--==== Scroll-Up Section End ======= -->
+<script>
+  // Correct answers use zero-based indexes: 0 is A, 1 is B, and so on.
+  // The final eight entries are text pages; opening one marks it done.
+  const questions = [
+    { question: 'Thiên Chúa muốn điều gì cho các dân tộc?', options: ['Mỗi dân tộc sống riêng biệt.', 'Các dân tộc được tập hợp để sống hạnh phúc với Ngài.', 'Chỉ dân Ít-ra-en được yêu thương.', 'Các dân tộc tự tìm con đường riêng.'], answer: 1 },
+    { question: 'Thiên Chúa đã chọn dân Ít-ra-en để làm gì?', options: ['Làm dấu chỉ và khí cụ loan báo vinh quang của Ngài.', 'Trở thành dân tộc giàu có nhất.', 'Cai trị tất cả các dân tộc khác.', 'Sống tách biệt với mọi người.'], answer: 0 },
+    { question: 'Khi được Thiên Chúa gọi, ông Áp-ra-ham đã làm gì?', options: ['Từ chối vì sợ khó khăn', 'Ở lại quê hương', 'Tin tưởng và lên đường theo lời Chúa', 'Xin làm vua'], answer: 2 },
+    { question: 'Thiên Chúa chọn ông Áp-ra-ham để làm gì?', options: ['Làm vua Ai Cập', 'Làm cha của Dân được tuyển chọn', 'Xây dựng Đền Thờ', 'Cai trị các dân tộc'], answer: 1 },
+    { question: 'Khi Thiên Chúa thử luyện lòng tin, ông Áp-ra-ham đã được Thiên Chúa yêu cầu làm gì?', options: ['Rời bỏ quê hương.', 'Đem I-xa-ác dâng làm lễ tế cho Thiên Chúa.', 'Xây dựng một thành phố mới.', 'Trở thành vua của một dân tộc.'], answer: 1 },
+    { question: 'Qua việc thử luyện ông Áp-ra-ham, chúng ta học được bài học gì?', options: ['Luôn làm theo ý muốn của bản thân.', 'Chỉ tin Thiên Chúa khi gặp may mắn.', 'Tin tưởng và vâng phục Thiên Chúa trong mọi hoàn cảnh.', 'Không cần quan tâm đến lời Thiên Chúa.'], answer: 2 },
+    { question: 'Thiên Chúa đã hứa ban phúc lành cho I-xa-ác để làm gì?', options: ['Để nhờ ông mà các dân được chúc phúc', 'Để ông trở thành vua Ai Cập', 'Để ông xây một thành phố lớn', 'Để ông cai trị mọi người'], answer: 0 },
+    { question: 'Ông I-xa-ác là con của ai?', options: ['Gia-cóp và Ra-khen', 'Giu-se và Ma-ri-a', 'Áp-ra-ham và Xa-ra', 'Mô-sê và Mi-ri-am'], answer: 2 },
+    { question: 'Ông Gia-cóp có người anh sinh đôi tên là:', options: ['Giô-sue', 'Ê-sau', 'Đa-vít', 'Giu-da'], answer: 1 },
+    { question: 'Các tên của 12 người con của Gia-cóp còn được gọi là:', options: ['12 chi tộc Israel', '12 Thánh tông đồ', '12 Tư tế', '12 vị thủ lãnh'], answer: 0 },
+    { question: 'Ông Giuse, tể tướng của Ai Cập là con của ai?', options: ['Con của ông Lê-vi', 'Con của ông I-xa-ác', 'Con của ông Giu-đa', 'Con của ông Gia-cóp'], answer: 3 },
+    { question: 'Ông Giuse được Thiên Chúa ban cho biệt tài gì?', options: ['Giải mã giấc mơ', 'Được thấy bóng lưng của Chúa', 'Rẽ nước ra hai bên', 'Hóa bánh ra nhiều'], answer: 0 },
+    { question: 'Thiên Chúa đã hiện ra với ông Mô-se dưới hình ảnh nào?', options: ['Người mặc áo trắng', 'Bụi gai bốc cháy', 'Con chiên lạc', 'Con bò vàng'], answer: 1 },
+    { question: 'Thiên Chúa hiện ra với ông Mô-se tại nơi nào?', options: ['Đồi Gôn-gô-tha', 'Sông Nin', 'Vườn Ghết-sê-ma-nê', 'Núi Si-nai'], answer: 3 },
+    { question: 'Cái tên Mô-se có nghĩa là gì?', options: ['Kẻ trôi sông', 'Kẻ được vớt lên', 'Kẻ giải thoát', 'Kẻ trong sa mạc'], answer: 1 },
+    { question: 'Chúa gọi ông Mô-sê để làm gì?', options: ['Để chứng thực quyền năng của Chúa và đưa dân vượt qua biển đỏ.', 'Để dắt dân Israel ra khỏi đất Ai Cập và đưa họ về vùng đất Canaan.', 'Để thiết lập lề luật trên dân chúng và làm cho họ tôn thờ Thiên Chúa.', 'Để mang tai ương đến dân Ai Cập và tiêu diệt quân đội Ai Cập.'], answer: 1 },
+    { question: 'Vì đâu dân Do Thái có thể đi qua Biển đỏ?', options: ['Vì họ ăn nhanh, đi nhanh qua Biển Đỏ trước khi thủy triều lên', 'Ông Mô-se ra lệnh cho biển cả tách làm hai cho dân đi qua.', 'Nhờ quyền năng của Thiên Chúa, ông Mô-sê giơ tay trên mặt biển và nước tách ra cho dân đi qua.', 'Nhờ quyền năng của Chúa Thánh Thần, ông Mô-sê gõ tay vào hòn đá và nước biển tách ra cho dân đi qua.'], answer: 2 },
+    { question: 'Sự kiện ông Môse dẫn dân ra khỏi đất Ai Cập trở thành một ngày lễ quan trọng của dân Do Thái, họ đặt tên lễ đó là:', options: ['Lễ Vượt Qua', 'Lễ Ngũ Tuần', 'Lễ Lều', 'Lễ Xá Tội'], answer: 0 },
+    { question: 'Trước khi giáng tai ương cuối cùng xuống đất Ai Cập, ông Môse đã kêu dân làm gì?', options: ['Giết hết gia súc.', 'Thu hoạch hoa màu.', 'Lấy máu chiên bôi lên cửa nhà.', 'Mở lễ hội và tưởng nhớ ngày này.'], answer: 2 },
+    { question: 'Khi quân Ai Cập đuổi theo dân Do Thái qua biển đỏ chuyện gì đã xảy ra?', options: ['Nước biển ập xuống và chôn vùi chúng.', 'Lửa từ trời xuống và thiêu rụi chiến xa.', 'Gió đông thổi tới và đẩy chúng trở lại đất Ai Cập.', 'Quân Ai Cập kinh hãi trước quyền năng của Chúa và quay về.'], answer: 0 },
+    { question: 'Chúa ban cho ông Mô-se mấy điều răn?', options: ['5', '10', '15', '20'], answer: 1 },
+    { question: 'Ông Mô-se lãnh nhận các điều răn của Thiên Chúa ở núi nào?', options: ['Núi Ô-liu', 'Núi Si-nai', 'Núi Tha-bo', 'Núi Nê-bo'], answer: 1 },
+    { question: 'Vì sao Chúa chủ động ký giao ước với Dân Do Thái?', options: ['Vì Ngài không muốn dân thờ thần nào khác.', 'Vì Ngài tôn trọng tự do của con người.', 'Vì Ngài yêu thương và muốn đưa dân vào mối thân tình với Người.', 'Cả 3 đều đúng.', 'B và C đúng.', 'A và C đúng.'], answer: 4 },
+    { question: 'Ai là người đã ký giao ước với Thiên Chúa?', options: ['Toàn bộ Do Thái.', 'Ông Mô-se và các thủ lãnh', 'Ông Mô-se', 'Ông Mô-se và ông Giô-sue'], answer: 0 },
+    { question: 'Sau khi ông Mô-sê qua đời, Thiên Chúa đã chọn ai để tiếp nối sứ mạng đưa dân Ít-ra-en vào Đất Hứa?', options: ['Ông Áp-ra-ham', 'Ông Giô-suê', 'Ông Gia-cóp', 'Ông I-xa-ác'], answer: 1 },
+    { question: 'Qua câu chuyện ông Giô-suê, em học được điều gì khi được giao một nhiệm vụ khó khăn?', options: ['Từ chối vì sợ mình không làm được.', 'Tin tưởng vào Chúa, can đảm thực hiện nhiệm vụ và làm theo lời Chúa dạy.', 'Chỉ làm khi có người khác giúp đỡ.', 'Bỏ cuộc khi gặp khó khăn.'], answer: 1 },
+    { question: 'Thiên Chúa đã hứa điều gì với ông Giô-suê?', options: ['Ban cho ông thật nhiều của cải.', 'Giúp ông trở thành người giàu có.', 'Luôn ở với ông, không bỏ rơi và không ruồng bỏ ông.', 'Cho ông quyền cai trị tất cả các dân tộc.'], answer: 2 },
+    { question: 'Để dẫn dân Ít-ra-en vào Đất Hứa, Thiên Chúa truyền cho ông Giô-sêu phải làm gì?', options: ['Tự mình quyết định mọi việc.', 'Chỉ nghe theo ý kiến của mọi người.', 'Tránh mọi khó khăn và thử thách.', 'Can đảm bước đi trong đường lối Chúa, suy gẫm và giữ luật Ngài.'], answer: 3 },
+    { type: 'text', text: 'Thiên Chúa quy tụ mọi dân tộc để họ được sống hạnh phúc với Ngài.' },
+    { type: 'text', text: 'Áp-ra-ham tin tưởng và lên đường theo lời Thiên Chúa gọi.' },
+    { type: 'text', text: 'Đức tin mời gọi chúng ta tin tưởng và vâng phục Thiên Chúa trong mọi hoàn cảnh.' },
+    { type: 'text', text: 'Qua I-xa-ác, Thiên Chúa hứa ban phúc lành cho muôn dân.' },
+    { type: 'text', text: 'Mười hai người con của Gia-cóp là tổ tiên của mười hai chi tộc Ít-ra-en.' },
+    { type: 'text', text: 'Thiên Chúa ban cho ông Giuse biệt tài giải mã giấc mơ.' },
+    { type: 'text', text: 'Từ bụi gai bốc cháy, Thiên Chúa gọi ông Mô-sê dẫn dân ra khỏi Ai Cập.' },
+    { type: 'text', text: 'Thiên Chúa hứa luôn ở cùng Giô-suê và mời gọi ông can đảm giữ luật Ngài.' }
+  ];
 
-<!--=========== Banner Section Here ========= -->
-<section class="banner__section">
-   <div class="banner-overlay">
-       <div class="container">
-          <div class="row g-4 justify-content-center">
-             <div class="col-lg-12">
-                <div class="banner__content center">
-                   <div class="banner__shape">
-                      <img src="assets/img/banner/banner-shape.png" alt="banner__shape">
-                   </div>
-                   <div class="banner__shape2">
-                      <img src="assets/img/banner/banner-shape2.png" alt="banner__shape">
-                   </div>
-                   <div class="banner__shape3">
-                      <img src="assets/img/banner/banner-shape3.png" alt="banner__shape">
-                   </div>
-                   <h5 class="wow fadeInUp" data-wow-duration="2s">The Wedding of</h5>
-                   <h1 class="wow fadeInDown" data-wow-duration="4s">Shakira & Deniel</h1>
-                   <h3 class="wow fadeInUp" data-wow-duration="2s">You are invited</h3>
-                </div>
-             </div>
-          </div>
-       </div>
-   </div>
-</section>
-<!--=========== Banner Section End ========= -->
+  const pageSize = 36;
+  const responses = new Map();
+  const completedTextPages = new Set();
+  let page = 0;
+  let current = 0;
+  let timerId = null;
+  let deadline = 0;
+  let acceptingAnswer = false;
+  const byId = id => document.getElementById(id);
+  const screens = ['welcome', 'board-screen', 'question-screen'];
 
-<!--=========== About Section Here ========= -->
-<section class="about__section pt-120 pb-120">
-   <div class="shape__right">
-      <img src="assets/img/about/shape/right.png" alt="shape-image">
-   </div>
-   <div class="shape__one">
-      <img src="assets/img/about/shape/shape1.png" alt="shape-image">
-   </div>
-   <div class="container">
-      <div class="about__wrap">
-         <div class="flower__shape wow fadeInUp" data-wow-duration="3s">
-            <img src="assets/img/about/shape/flower1.png" alt="flower__image">
-         </div>
-         <div class="flower__shape__two wow fadeInDown" data-wow-duration="4s">
-            <img src="assets/img/about/shape/flower2.png" alt="flower__image">
-         </div>
-         <div class="about__wrapper__one  owl-theme owl-carousel">
-            <div class="about__items">
-               <div class="about__thumb">
-                  <img src="assets/img/about/about1.jpg" alt="about__image">
-                  <div class="about__effect">
-                     <h6 class="tittle">Photography</h6>
-                  </div>
-               </div>
-             </div>
-             <div class="about__items">
-               <div class="about__thumb">
-                  <img src="assets/img/about/about2.jpg" alt="about__image">
-                  <div class="about__effect">
-                     <h6 class="tittle">Fine Dining</h6>
-                  </div>
-               </div>
-             </div>
-             <div class="about__items">
-               <div class="about__thumb">
-                  <img src="assets/img/about/about3.jpg" alt="about__image">
-                  <div class="about__effect">
-                     <h6 class="tittle">Registry</h6>
-                  </div>
-               </div>
-             </div>
-         </div>
-      </div>
-   </div>
-</section>
-<!--=========== About Section End ========= -->
+  function stopTimer() {
+    clearInterval(timerId);
+    timerId = null;
+    acceptingAnswer = false;
+  }
 
-<!--=========== Celebrate Section Here ========= -->
-<section class="celebrate__section pb-120">
-   <div class="flowers__shape wow fadeInUp" data-wow-duration="4s">
-      <img src="assets/img/celebrate/flower.png" alt="shape__image">
-   </div>
-   <div class="left__shape">
-      <img src="assets/img/celebrate/left.png" alt="left__shape">
-   </div>
-   <div class="container">
-      <div class="celebrate__wrapper">
-         <div class="border__shape">
-            <img src="assets/img/celebrate/shape.png" alt="shape">
-         </div>
-         <div class="row g-3 align-items-center">
-            <div class="col-xxl-6 col-xl-6 col-lg-6">
-               <div class="celebrate__items">
-                  <div class="celebrate__thumb">
-                     <img src="assets/img/celebrate/celebrate.jpg" alt="celebrate__image">
-                  </div>
-               </div>
-            </div>
-            <div class="col-xxl-6 col-xl-6 col-lg-6">
-               <div class="celebrate__content center">
-                  <h3>
-                     Join us to celebrate
-                  </h3>
-                  <h3>
-                     The wedding day of
-                  </h3>
-                  <h2 class="celebrate__tittle">
-                     Shakira & Deniel
-                  </h2>
-                  <h3 class="sub__tittle">
-                     Which is celebration on
-                  </h3>
-                  <ul class="d-flex">
-                     <li>April</li>
-                     <li>15</li>
-                     <li class="mr-none">2023</li>
-                  </ul>
-                  <div class="last__text">
-                     <h3>
-                        Starting at 2:00
-                     </h3>
-                     <p>
-                        In the afternoon
-                     </p>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-   </div>
-</section>
-<!--=========== Celebrate Section End ========= -->
+  function updateTimer() {
+    const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    byId('time-left').textContent = remaining;
+    byId('timer').classList.toggle('expiring', remaining <= 10);
+    if (remaining === 0) {
+      stopTimer();
+      byId('answers').querySelectorAll('button').forEach(button => { button.disabled = true; });
+      byId('feedback').textContent = 'Time is up. Try again when you are ready.';
+      byId('feedback').classList.add('wrong');
+      byId('begin').textContent = 'Try again';
+      byId('begin').hidden = false;
+      byId('question-board').hidden = false;
+    }
+  }
 
-<!--=========== Love Section Here ========= -->
-<section class="love__section pt-120 pb-120">
-   <div class="container">
-      <div class="section__header section__center wow fadeInDown" data-wow-duration="4s">
-         <h2 class="section__title">
-            Our Love Story
-         </h2>
-         <img src="assets/img/tittle/flower.png" alt="flower__tittle">
-      </div>
-      <div class="row g-0">
-         <div class="col-xxl-6 col-xl-6 col-lg-6">
-            <div class="love__items">
-               <div class="love__thumb wow fadeInDown" data-wow-duration="4s">
-                  <img src="assets/img/love/flower.png" alt="flower__thumb">
-                  <div class="love__wrapper">
-                     <div class="love__content">
-                        <h3>The Proposal</h3>
-                        <p>
-                           It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.
-                        </p>
-                     </div>
-                  </div>
-               </div>
-            </div>
-         </div>
-         <div class="col-xxl-6 col-xl-6 col-lg-6 mt-4">
-            <div class="right__thumb wow fadeInUp" data-wow-duration="3s">
-               <img src="assets/img/love/right.jpg" alt="right__image">
-            </div>
-         </div>
-      </div>
-   </div>
-</section>
-<!--=========== Love Section End ========= -->
+  function beginQuestion() {
+    stopTimer();
+    acceptingAnswer = true;
+    deadline = Date.now() + 30000;
+    byId('answers').querySelectorAll('button').forEach(button => {
+      button.disabled = false;
+      button.classList.remove('correct', 'incorrect');
+    });
+    byId('feedback').textContent = '';
+    byId('feedback').classList.remove('wrong');
+    byId('begin').hidden = true;
+    byId('question-board').hidden = true;
+    updateTimer();
+    timerId = setInterval(updateTimer, 200);
+  }
 
-<!--=========== Gallery Section Here ========= -->
-<section class="gallery__section pt-120 pb-120">
-   <div class="left__shape fadeInDown" data-wow-duration="3s">
-      <img src="assets/img/testi/shape-left.png" alt="left__shape">
-   </div>
-   <div class="container">
-      <div class="section__header section__center wow fadeInDown" data-wow-duration="4s">
-         <h2 class="section__title">
-            Captured Moments
-         </h2>
-         <img src="assets/img/tittle/flower.png" alt="flower__tittle">
-      </div>
-      <div class="row g-4">
-         <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6">
-            <div class="gallery__thumb">
-               <a href="assets/img/gallery/g1.jpg" class="popup__image">
-                  <img src="assets/img/gallery/g1.jpg" alt="gallery__image">
-               </a>
-            </div>
-         </div>
-         <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6">
-            <div class="gallery__thumb">
-               <a href="assets/img/gallery/g2.jpg" class="popup__image">
-                  <img src="assets/img/gallery/g2.jpg" alt="gallery__image">
-               </a>
-            </div>
-         </div>
-         <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6">
-            <div class="gallery__thumb">
-               <a href="assets/img/gallery/g3.jpg" class="popup__image">
-                  <img src="assets/img/gallery/g3.jpg" alt="gallery__image">
-               </a>
-            </div>
-         </div>
-         <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6">
-            <div class="gallery__thumb">
-               <a href="assets/img/gallery/g4.jpg" class="popup__image">
-                  <img src="assets/img/gallery/g4.jpg" alt="gallery__image">
-               </a>
-            </div>
-         </div>
-         <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6">
-            <div class="gallery__thumb">
-               <a href="assets/img/gallery/g5.jpg" class="popup__image">
-                  <img src="assets/img/gallery/g5.jpg" alt="gallery__image">
-               </a>
-            </div>
-         </div>
-         <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6">
-            <div class="gallery__thumb">
-               <a href="assets/img/gallery/g6.jpg" class="popup__image">
-                  <img src="assets/img/gallery/g6.jpg" alt="gallery__image">
-               </a>
-            </div>
-         </div>
-      </div>
-   </div>
-</section>
-<!--=========== Gallery Section End ========= -->
+  function showScreen(id) {
+    screens.forEach(screen => { byId(screen).hidden = screen !== id; });
+    window.scrollTo(0, 0);
+  }
 
-<!--=========== Testimonial Section Here ========= -->
-<section class="testimonial__section pt-120 pb-120">
-   <div class="left__shape wow fadeInDown" data-wow-duration="3s">
-      <img src="assets/img/testi/shape-left.png" alt="left__shape">
-   </div>
-   <div class="right__shape wow fadeInUp" data-wow-duration="4s">
-      <img src="assets/img/testi/shape-right.png" alt="left__shape">
-   </div>
-   <div class="container">
-      <div class="row g-4">
-         <div class="col-xxl-6 col-xl-6 col-lg-6 wow fadeInDown" data-wow-duration="3s">
-            <div class="testi__items center">
-               <div class="testi__thumb">
-                  <img src="assets/img/testi/testi1.png" alt="testi-image">
-               </div>
-               <div class="testi__content">
-                  <h3>
-                     Danial Dennis
-                  </h3>
-                  <p>
-                     It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.
-                  </p>
-                  <div class="testi__shape mt-3">
-                     <img src="assets/img/testi/shape.png" alt="flower__image">
-                  </div>
-               </div>
-            </div>
-         </div>
-         <div class="col-xxl-6 col-xl-6 col-lg-6 wow fadeInUp" data-wow-duration="4s">
-            <div class="testi__items center">
-               <div class="testi__thumb">
-                  <img src="assets/img/testi/testi2.png" alt="testi-image">
-               </div>
-               <div class="testi__content">
-                  <h3>
-                     Shakira Judith
-                  </h3>
-                  <p>
-                     It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.
-                  </p>
-                  <div class="testi__shape mt-3">
-                     <img src="assets/img/testi/shape.png" alt="flower__image">
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-   </div>
-</section>
-<!--=========== Testimonial Section End ========= -->
+  function renderBoard() {
+    stopTimer();
+    const board = byId('board');
+    board.replaceChildren();
+    questions.slice(page * pageSize, (page + 1) * pageSize).forEach((question, offset) => {
+      const index = page * pageSize + offset;
+      const tile = document.createElement('button');
+      const isTextPage = question.type === 'text';
+      const isDone = isTextPage ? completedTextPages.has(index) : responses.has(index);
+      tile.className = 'tile' + (isDone ? ' done' : '');
+      tile.setAttribute('aria-label', `${isTextPage ? 'Reflection' : 'Question'} ${index + 1}${isDone ? ', done' : ''}`);
+      const number = document.createElement('span');
+      number.className = 'tile-num';
+      number.textContent = String(index + 1).padStart(2, '0');
+      const symbol = document.createElement('span');
+      symbol.className = 'tile-symbol';
+      symbol.setAttribute('aria-hidden', 'true');
+      symbol.textContent = isDone ? '\u2713' : '\u2197';
+      tile.append(number, symbol);
+      tile.addEventListener('click', () => {
+        if (isTextPage) {
+          openTextPage(index);
+        } else {
+          openQuestion(index);
+        }
+      });
+      board.append(tile);
+    });
+    byId('answered-count').textContent = responses.size + completedTextPages.size;
+    byId('score').textContent = [...responses].filter(([index, answer]) => questions[index].type !== 'text' && questions[index].answer === answer).length;
+    const pages = Math.ceil(questions.length / pageSize);
+    byId('pagination').hidden = pages <= 1;
+    byId('page-label').textContent = `Page ${page + 1} of ${pages}`;
+    byId('previous-page').disabled = page === 0;
+    byId('next-page').disabled = page >= pages - 1;
+    showScreen('board-screen');
+  }
 
-<!--=========== Member Section Here ========= -->
-<section class="member__wedding__section pb-120">
-   <div class="shape__one">
-      <img src="assets/img/member/left-shape.png" alt="left__shape">
-   </div>
-   <div class="member__section pt-120 pb-120">
-      <div class="left__shape">
-         <img src="assets/img/member/shape.png" alt="shape__image">
-      </div>
-      <div class="member__wrapper owl-theme owl-carousel">
-       <div class="member__thumb">
-          <img src="assets/img/member/member1.png" alt="member__image">
-       </div>
-       <div class="member__thumb">
-          <img src="assets/img/member/member2.png" alt="member__image">
-       </div>
-       <div class="member__thumb">
-          <img src="assets/img/member/member3.png" alt="member__image">
-       </div>
-       <div class="member__thumb">
-          <img src="assets/img/member/member4.png" alt="member__image">
-       </div>
-       <div class="member__thumb">
-          <img src="assets/img/member/member5.png" alt="member__image">
-       </div>
-      </div>
-   </div>
-   <div class="wedding__section pt-120">
-      <div class="shape__two">
-         <img src="assets/img/member/rightt-shape.png" alt="left__shape">
-      </div>
-      <div class="container">
-         <div class="section__header section__center wow fadeInDown" data-wow-duration="4s">
-            <h2 class="section__title">
-               Wedding Info
-            </h2>
-            <img src="assets/img/tittle/flower.png" alt="flower__tittle">
-         </div>
-         <div class="row g-4">
-            <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-6 wow fadeInDown" data-wow-duration="7s">
-               <div class="wedding__items">
-                  <div class="thumb">
-                     <img src="assets/img/wedding/wedding1.jpg" alt="team-img">
-                  </div>
-                  <div class="content__cover">
-                     <div class="wedding__content">
-                        <h3>
-                           The reception
-                        </h3>
-                        <div class="date">
-                           <h6>Saturday, 15, 2023</h6>
-                           <h6>2.00 pm - 10.00 pm</h6>
-                        </div>
-                        <div class="date__two">
-                           <h6>
-                              203 Fake St. Mountain View,
-                           </h6>
-                           <h6>
-                              San Francisco, California, USA
-                           </h6>
-                        </div>
-                        <h4>
-                           +16102458646
-                        </h4>
-                        <div class="wedding__button">
-                           <a href="#0" class="cmn--btn">
-                              see map
-                           </a>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-            </div>
-            <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-6 wow fadeInUp" data-wow-duration="5s">
-               <div class="wedding__items active__items">
-                  <div class="thumb">
-                     <img src="assets/img/wedding/wedding2.jpg" alt="team-img">
-                  </div>
-                  <div class="content__cover">
-                     <div class="wedding__content">
-                        <h3>
-                           The dining time
-                        </h3>
-                        <div class="date">
-                           <h6>Saturday, 15, 2023</h6>
-                           <h6>2.00 pm - 10.00 pm</h6>
-                        </div>
-                        <div class="date__two">
-                           <h6>
-                              203 Fake St. Mountain View,
-                           </h6>
-                           <h6>
-                              San Francisco, California, USA
-                           </h6>
-                        </div>
-                        <h4>
-                           +16102458646
-                        </h4>
-                        <div class="wedding__button">
-                           <a href="#0" class="cmn--btn">
-                              see map
-                           </a>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-            </div>
-            <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-6 wow fadeInDown" data-wow-duration="2s">
-               <div class="wedding__items">
-                  <div class="thumb">
-                     <img src="assets/img/wedding/wedding3.jpg" alt="team-img">
-                  </div>
-                  <div class="content__cover">
-                     <div class="wedding__content">
-                        <h3>
-                           The wedding party
-                        </h3>
-                        <div class="date">
-                           <h6>Saturday, 15, 2023</h6>
-                           <h6>2.00 pm - 10.00 pm</h6>
-                        </div>
-                        <div class="date__two">
-                           <h6>
-                              203 Fake St. Mountain View,
-                           </h6>
-                           <h6>
-                              San Francisco, California, USA
-                           </h6>
-                        </div>
-                        <h4>
-                           +16102458646
-                        </h4>
-                        <div class="wedding__button">
-                           <a href="#0" class="cmn--btn">
-                              see map
-                           </a>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-   </div>
-</section>
-<!--=========== Member Section End ========= -->
+  function openQuestion(index) {
+    stopTimer();
+    current = index;
+    const question = questions[index];
+    byId('mark-text-done').hidden = true;
+    byId('time-left').textContent = 30;
+    byId('timer').classList.remove('expiring');
+    byId('timer').hidden = false;
+    byId('question-instruction').hidden = false;
+    byId('question-instruction').textContent = 'Chọn câu trả lời đúng';
+    byId('question-eyebrow').textContent = 'Đọc kỹ câu hỏi';
+    byId('question-number').textContent = String(index + 1).padStart(2, '0');
+    byId('question-text').textContent = question.question;
+    byId('answers').replaceChildren();
+    question.options.forEach((option, optionIndex) => {
+      const button = document.createElement('button');
+      button.className = 'answer';
+      const letter = document.createElement('span');
+      letter.className = 'answer-letter';
+      letter.textContent = String.fromCharCode(65 + optionIndex);
+      const text = document.createElement('span');
+      text.textContent = option;
+      button.append(letter, text);
+      button.disabled = true;
+      button.addEventListener('click', () => {
+        if (!acceptingAnswer) return;
+        if (Date.now() >= deadline) { updateTimer(); return; }
+        responses.set(index, optionIndex);
+        stopTimer();
+        showAnswer(index);
+      });
+      byId('answers').append(button);
+    });
+    if (responses.has(index)) {
+      showAnswer(index);
+    } else {
+      byId('feedback').textContent = '';
+      byId('feedback').classList.remove('wrong');
+      byId('begin').textContent = '30s bắt đầu';
+      byId('begin').hidden = false;
+      byId('question-board').hidden = true;
+    }
+    showScreen('question-screen');
+  }
 
-<!--=========== Attending Section Here ========= -->
-<section class="attending__section pt-120 pb-120">
-   <div class="container">
-      <div class="row">
-         <div class="col-lg-12">
-            <div class="attending__items">
-               <div class="attending__content center">
-                  <h2>
-                     Are You Attending?
-                  </h2>
-                  <h6>
-                     Please reserve before June 19th, 2015. Lorem ipsum dolor sit amet, consectetur adipiscing
-                  </h6>
-                  <a href="#0" class="cmn--btn mt-4">
-                     RSVP
-                  </a>
-               </div>
-            </div>
-         </div>
-      </div>
-   </div>
-</section>
-<!--=========== Attending Section End ========= -->
+  function openTextPage(index) {
+    stopTimer();
+    current = index;
+    const item = questions[index];
+    byId('question-number').textContent = String(index + 1).padStart(2, '0');
+    byId('question-text').textContent = item.text;
+    byId('question-eyebrow').textContent = 'A moment to reflect';
+    byId('question-instruction').hidden = true;
+    byId('timer').hidden = true;
+    byId('answers').replaceChildren();
+    const isDone = completedTextPages.has(index);
+    byId('feedback').textContent = isDone ? 'Marked as done.' : '';
+    byId('feedback').classList.remove('wrong');
+    byId('begin').hidden = true;
+    byId('mark-text-done').hidden = isDone;
+    byId('question-board').hidden = false;
+    showScreen('question-screen');
+  }
 
-<!--=========== Blog Section Here ========= -->
-<section class="blog__section pt-120 pb-120">
-   <div class="left__shape">
-      <img src="assets/img/testi/shape-left.png" alt="left__shape">
-   </div>
-   <div class="container">
-      <div class="section__header section__center wow fadeInDown" data-wow-duration="4s">
-         <h2 class="section__title">
-           from our blog
-         </h2>
-         <img src="assets/img/tittle/flower.png" alt="flower__tittle">
-      </div>
-      <div class="row g-4">
-         <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6 wow fadeInDown" data-wow-duration="7s">
-            <div class="blog__items">
-               <div class="blog__thumb">
-                  <img src="assets/img/blog/blog1.jpg" alt="blog__image">
-               </div>
-               <div class="blog__content">
-                  <h4>
-                     <a href="blog-single.html">top 10 gifts</a>
-                  </h4>
-                  <p>
-                     The tradition is based on an Old English rhyme that dates back to 19th-century Lancashire.It describes the items a bride should have on her wedding day.
-                  </p>
-                  <div class="blog-button mt-2">
-                     <a href="blog-single.html" class="blog-btn">read more</a>
-                  </div>
-               </div>
-            </div>
-         </div>
-         <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6 wow fadeInUp" data-wow-duration="5s">
-            <div class="blog__items">
-               <div class="blog__thumb">
-                  <img src="assets/img/blog/blog2.jpg" alt="blog__image">
-               </div>
-               <div class="blog__content">
-                  <h4>
-                     <a href="blog-single.html">Best Photography Idea</a>
-                  </h4>
-                  <p>
-                     The tradition is based on an Old English rhyme that dates back to 19th-century Lancashire.It describes the items a bride should have on her wedding day.
-                  </p>
-                  <div class="blog-button mt-2">
-                     <a href="blog-single.html" class="blog-btn">read more</a>
-                  </div>
-               </div>
-            </div>
-         </div>
-         <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6 wow fadeInDown" data-wow-duration="2s">
-            <div class="blog__items">
-               <div class="blog__thumb">
-                  <img src="assets/img/blog/blog3.jpg" alt="blog__image">
-               </div>
-               <div class="blog__content">
-                  <h4>
-                     <a href="blog-single.html">Wedding Flower Collect</a>
-                  </h4>
-                  <p>
-                     The tradition is based on an Old English rhyme that dates back to 19th-century Lancashire.It describes the items a bride should have on her wedding day.
-                  </p>
-                  <div class="blog-button mt-2">
-                     <a href="blog-single.html" class="blog-btn">read more</a>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-   </div>
-</section>
-<!--=========== Blog Section End ========= -->
+  function markTextPageDone() {
+    completedTextPages.add(current);
+    byId('feedback').textContent = 'Marked as done.';
+    byId('mark-text-done').hidden = true;
+  }
 
-<!--=========== Footer Section Here ========= -->
-<div class="footer__section">
-   <div class="container">
-      <div class="border__area">
-         <div class="container">
-            <div class="footer__logo center">
-               <a href="index.html">
-                  <img src="assets/img/logo/logo.png" alt="footer__logo">
-               </a>
-            </div>
-            <div class="footer__bottom center">
-               <p>© 2023 All Rights Reserved. Designed by <a href="#0" class="text-base-2">NextGenerationDev</a></p>
-               <ul class="footer__icon">
-                  <li>
-                     <a href="#0"><i class="fa-brands fa-facebook-f"></i></a>
-                  </li>
-                  <li>
-                     <a href="#0"><i class="fa-brands fa-twitter"></i></a>
-                  </li>
-                  <li class="active">
-                     <a href="#0"><i class="fa-brands fa-linkedin-in"></i></a>
-                  </li>
-                  <li>
-                     <a href="#0"><i class="fa-brands fa-whatsapp"></i></a>
-                  </li>
-                  <li class="mr-none">
-                     <a href="#0"><i class="fa-brands fa-instagram"></i></a>
-                  </li>
-               </ul>
-               <ul class="footer__menu">
-                  <li><a href="index.html">home</a></li>
-                  <li><a href="about.html">about</a></li>
-                  <li><a href="service.html">service</a></li>
-                  <li><a href="story.html">Story</a></li>
-                  <li><a href="gallery.html">gallery</a></li>
-                  <li><a href="blog.html">blog</a></li>
-                  <li class="mr-none"><a href="contact.html">contact</a></li>
-               </ul>
-            </div>
-         </div>
-      </div>
-   </div>
-</div>
-<!--=========== Footer Section End ========= -->
+  function showAnswer(index) {
+    const question = questions[index];
+    byId('answers').querySelectorAll('button').forEach((button, optionIndex) => {
+      button.disabled = true;
+      if (responses.has(index)) {
+        if (optionIndex === question.answer) button.classList.add('correct');
+        if (optionIndex === responses.get(index) && optionIndex !== question.answer) button.classList.add('incorrect');
+      }
+    });
+    const correct = responses.get(index) === question.answer;
+    byId('feedback').textContent = correct ? 'That is correct!' : `Not quite. The answer is ${String.fromCharCode(65 + question.answer)}.`;
+    byId('feedback').classList.toggle('wrong', !correct);
+    byId('begin').hidden = true;
+    byId('question-board').hidden = false;
+  }
 
-
-         
-    
-   <!--Jquery 3 6 0 Min Js-->
-   <script src="assets/js/jquery-3.6.0.min.js"></script>
-   <!--Bootstrap bundle Js-->
-   <script src="assets/js/bootstrap.bundle.min.js"></script>
-   <!--Viewport Jquery Js-->
-   <script src="assets/js/viewport.jquery.js"></script>
-   <!--Wow min Js-->
-   <script src="assets/js/wow.min.js"></script>
-   <!--Owl Carousel min Js-->
-   <script src="assets/js/owl.min.js"></script>
-   <!--Swiper min Js-->
-   <script src="assets/js/swiper-bundle.min.js"></script> 
-   <!--Magnific popup min Js-->
-   <script src="assets/js/jquery.magnific-popup.min.js"></script> 
-   <!--main Js-->
-   <script src="assets/js/main.js"></script>
+  byId('start').addEventListener('click', renderBoard);
+  byId('begin').addEventListener('click', beginQuestion);
+  byId('mark-text-done').addEventListener('click', markTextPageDone);
+  byId('back').addEventListener('click', renderBoard);
+  byId('question-board').addEventListener('click', renderBoard);
+  byId('previous-page').addEventListener('click', () => { page--; renderBoard(); });
+  byId('next-page').addEventListener('click', () => { page++; renderBoard(); });
+  byId('reset').addEventListener('click', () => { if (confirm('Start over and clear all answers?')) { responses.clear(); page = 0; renderBoard(); } });
+</script>
 </body>
 </html>
