@@ -62,10 +62,29 @@
     .footer { width:88%; max-width:1200px; margin:0 auto; padding:22px 0; border-top:1px solid var(--line); display:flex; justify-content:space-between; color:#778a7d; }
     @media (max-width:700px) { .topbar { height:64px; }.top-label { display:none; } main { padding:38px 0; align-items:flex-start; }.welcome { grid-template-columns:1fr; gap:20px; }.welcome-art { min-height:260px; }.art-disc { width:260px; }.art-grid { gap:7px; }.art-grid span { font-size:22px; }.art-note { right:5%; bottom:5%; }.screen-head { align-items:start; flex-direction:column; }.board { gap:6px; }.tile { aspect-ratio:1; padding:7px; }.tile-num { font-size:16px; }.tile-symbol { font-size:12px; }.question-layout { grid-template-columns:1fr; gap:30px; }.question-side { display:flex; align-items:center; gap:15px; flex-wrap:wrap; }.question-side .eyebrow { width:100%; }.question-number { font-size:52px; margin:0; }.question-side .secondary { margin:0 0 0 auto; }.question-main h2 { font-size:30px; }.footer { font-size:10px; } }
     @media (max-width:380px) { .tile { padding:4px; }.tile-num { font-size:14px; }.tile-symbol { font-size:10px; } }
+    .tile.secret-done { background:white; color:var(--green); box-shadow:inset 0 0 0 2px var(--green); }.tile.secret-done:hover { background:var(--mint); }
+    .app { transition:background-color .6s; }
+    .app.secret-mode { background-color:var(--green); background-image:radial-gradient(rgba(255,255,255,.18) 0.8px, transparent 0.8px); color:#fff; }
+    .app.secret-mode .topbar { background:transparent; border-color:rgba(255,255,255,.25); }.app.secret-mode .brand { color:#fff; }.app.secret-mode .brand-mark i { background:#fff; }.app.secret-mode .brand-mark i:nth-child(2), .app.secret-mode .brand-mark i:nth-child(3) { background:var(--mint); }.app.secret-mode .top-label, .app.secret-mode .footer { color:rgba(255,255,255,.75); }.app.secret-mode .footer { border-color:rgba(255,255,255,.25); }
+    .secret { display:grid; place-items:center; }
+    .secret-card { position:relative; width:min(720px,100%); text-align:center; padding:56px 40px 40px; border-radius:20px; background:#fff; color:var(--ink); box-shadow:0 20px 60px rgba(0,0,0,.25), 0 0 0 6px rgba(255,255,255,.25); animation:secret-pop .7s cubic-bezier(.2,1.4,.4,1); }
+    .secret-badge { display:inline-block; padding:8px 18px; border-radius:999px; background:var(--green); color:#fff; font:700 13px 'Space Grotesk',sans-serif; text-transform:uppercase; letter-spacing:.12em; animation:secret-glow 1.4s ease-in-out infinite alternate; }
+    .secret-number { font:700 18px 'Space Grotesk',sans-serif; color:#718579; margin-top:20px; }
+    .secret-title { font-size:clamp(36px,5vw,60px); line-height:1.1; margin:8px 0 22px; background:linear-gradient(90deg,var(--green),#4fa585,#173f35,var(--green)); background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; animation:secret-shine 3s linear infinite; }
+    .secret-text { font-size:20px; line-height:1.6; color:#33493f; max-width:560px; margin:0 auto; }
+    .secret-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:34px; }
+    .secret-feedback { min-height:30px; margin-top:18px; font-weight:700; color:var(--green); }
+    #fireworks { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:10; }
+    @keyframes secret-pop { from { opacity:0; transform:scale(.7) rotate(-3deg); } to { opacity:1; transform:none; } }
+    @keyframes secret-glow { from { box-shadow:0 0 4px rgba(36,92,78,.3); } to { box-shadow:0 0 22px rgba(36,92,78,.8); } }
+    @keyframes secret-shine { to { background-position:200% center; } }
+    @media (max-width:700px) { .secret-card { padding:40px 20px 28px; }.secret-text { font-size:17px; } }
+    @media (prefers-reduced-motion:reduce) { .secret-card, .secret-badge, .secret-title { animation:none; } }
   </style>
 </head>
 <body>
-<div class="app">
+<div class="app" id="app">
+  <canvas id="fireworks" aria-hidden="true"></canvas>
   <header class="topbar">
     <a class="brand" id="home" href="#welcome"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Merry Christmas</a>
     <div class="top-label">Xứ Đoàn Carolo Arcutis</div>
@@ -94,7 +113,17 @@
     <section class="screen" id="question-screen" hidden>
       <div class="question-layout">
         <div class="question-side"><div class="eyebrow">Câu hỏi của bạn</div><div class="question-number" id="question-number"></div><p class="muted" id="question-instruction">Chọn một câu trả lời.</p><div class="timer" id="timer"><strong id="time-left">30</strong><span>giây</span></div><button class="secondary" id="back">&#8592; Quay lại bảng</button></div>
-        <div class="question-main"><div class="eyebrow" id="question-eyebrow">Think it through</div><h2 id="question-text"></h2><div class="answers" id="answers"></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div><div class="question-actions"><button class="primary" id="begin">Begin</button><button class="primary" id="mark-text-done" hidden>Mark as done</button></div></div>
+        <div class="question-main"><div class="eyebrow" id="question-eyebrow">Think it through</div><h2 id="question-text"></h2><div class="answers" id="answers"></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div><div class="question-actions"><button class="primary" id="begin">Begin</button></div></div>
+      </div>
+    </section>
+    <section class="screen secret" id="secret-screen" hidden>
+      <div class="secret-card">
+        <div class="secret-badge">&#10024; Secret Event &#10024;</div>
+        <div class="secret-number" id="secret-number"></div>
+        <h2 class="secret-title">Sự kiện bí mật!</h2>
+        <p class="secret-text" id="secret-text"></p>
+        <div class="secret-actions"><button class="secondary" id="secret-back">&#8592; Quay lại bảng</button><button class="primary" id="mark-text-done">Hoàn thành &#127881;</button></div>
+        <div class="secret-feedback" id="secret-feedback" role="status" aria-live="polite"></div>
       </div>
     </section>
   </main>
@@ -132,14 +161,14 @@
     { question: 'Qua câu chuyện ông Giô-suê, em học được điều gì khi được giao một nhiệm vụ khó khăn?', options: ['Từ chối vì sợ mình không làm được.', 'Tin tưởng vào Chúa, can đảm thực hiện nhiệm vụ và làm theo lời Chúa dạy.', 'Chỉ làm khi có người khác giúp đỡ.', 'Bỏ cuộc khi gặp khó khăn.'], answer: 1 },
     { question: 'Thiên Chúa đã hứa điều gì với ông Giô-suê?', options: ['Ban cho ông thật nhiều của cải.', 'Giúp ông trở thành người giàu có.', 'Luôn ở với ông, không bỏ rơi và không ruồng bỏ ông.', 'Cho ông quyền cai trị tất cả các dân tộc.'], answer: 2 },
     { question: 'Để dẫn dân Ít-ra-en vào Đất Hứa, Thiên Chúa truyền cho ông Giô-sêu phải làm gì?', options: ['Tự mình quyết định mọi việc.', 'Chỉ nghe theo ý kiến của mọi người.', 'Tránh mọi khó khăn và thử thách.', 'Can đảm bước đi trong đường lối Chúa, suy gẫm và giữ luật Ngài.'], answer: 3 },
-    { type: 'text', text: 'Thiên Chúa quy tụ mọi dân tộc để họ được sống hạnh phúc với Ngài.' },
-    { type: 'text', text: 'Áp-ra-ham tin tưởng và lên đường theo lời Thiên Chúa gọi.' },
-    { type: 'text', text: 'Đức tin mời gọi chúng ta tin tưởng và vâng phục Thiên Chúa trong mọi hoàn cảnh.' },
-    { type: 'text', text: 'Qua I-xa-ác, Thiên Chúa hứa ban phúc lành cho muôn dân.' },
-    { type: 'text', text: 'Mười hai người con của Gia-cóp là tổ tiên của mười hai chi tộc Ít-ra-en.' },
-    { type: 'text', text: 'Thiên Chúa ban cho ông Giuse biệt tài giải mã giấc mơ.' },
-    { type: 'text', text: 'Từ bụi gai bốc cháy, Thiên Chúa gọi ông Mô-sê dẫn dân ra khỏi Ai Cập.' },
-    { type: 'text', text: 'Thiên Chúa hứa luôn ở cùng Giô-suê và mời gọi ông can đảm giữ luật Ngài.' }
+    { type: 'text', text: 'Chúc Mừng Bạn!' },
+    { type: 'text', text: 'Chúc Mừng Bạn!' },
+    { type: 'text', text: 'Chúc Mừng Bạn!' },
+    { type: 'text', text: 'Chúc Mừng Bạn!' },
+    { type: 'text', text: 'Chúc Mừng Bạn!' },
+    { type: 'text', text: 'Chúc Mừng Bạn!' },
+    { type: 'text', text: 'Chúc Mừng Bạn!' },
+    { type: 'text', text: 'Chúc Mừng Bạn!' },
   ];
 
   const pageSize = 36;
@@ -155,7 +184,87 @@
   let deadline = 0;
   let acceptingAnswer = false;
   const byId = id => document.getElementById(id);
-  const screens = ['welcome', 'board-screen', 'question-screen'];
+  const screens = ['welcome', 'board-screen', 'question-screen', 'secret-screen'];
+
+  const fireworks = (() => {
+    const canvas = byId('fireworks');
+    const ctx = canvas.getContext('2d');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let rockets = [], particles = [], running = false, rafId = 0, lastLaunch = 0;
+
+    function resize() {
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = innerWidth * ratio;
+      canvas.height = innerHeight * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    function burst(x, y) {
+      const hue = 120 + Math.random() * 50;
+      const count = 70 + Math.floor(Math.random() * 40);
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count;
+        const speed = 2 + Math.random() * 4;
+        particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, alpha: 1,
+          decay: 0.012 + Math.random() * 0.015, hue: hue + Math.random() * 40 - 20, size: 1.5 + Math.random() * 1.5 });
+      }
+    }
+
+    function launch() {
+      const x = innerWidth * (0.15 + Math.random() * 0.7);
+      rockets.push({ x, y: innerHeight, vx: (Math.random() - 0.5) * 2, vy: -(9 + Math.random() * 4),
+        targetY: innerHeight * (0.12 + Math.random() * 0.3) });
+    }
+
+    function frame(time) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.fillRect(0, 0, innerWidth, innerHeight);
+      ctx.globalCompositeOperation = 'lighter';
+      if (running && time - lastLaunch > 550) { launch(); lastLaunch = time; }
+      rockets = rockets.filter(r => {
+        r.x += r.vx; r.y += r.vy; r.vy += 0.12;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2); ctx.fill();
+        if (r.y <= r.targetY || r.vy >= 0) { burst(r.x, r.y); return false; }
+        return true;
+      });
+      particles = particles.filter(p => {
+        p.vx *= 0.98; p.vy = p.vy * 0.98 + 0.05;
+        p.x += p.vx; p.y += p.vy; p.alpha -= p.decay;
+        if (p.alpha <= 0) return false;
+        ctx.fillStyle = `hsla(${p.hue},70%,${Math.random() < 0.3 ? 100 : 80}%,${p.alpha})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+        return true;
+      });
+      if (running || rockets.length || particles.length) {
+        rafId = requestAnimationFrame(frame);
+      } else {
+        rafId = 0;
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+      }
+    }
+
+    function ensureLoop() { if (!rafId) rafId = requestAnimationFrame(frame); }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    return {
+      start() {
+        if (reduceMotion) return;
+        running = true;
+        for (let i = 0; i < 3; i++) burst(innerWidth * (0.25 + i * 0.25), innerHeight * (0.25 + Math.random() * 0.15));
+        ensureLoop();
+      },
+      stop() { running = false; rockets = []; },
+      celebrate() {
+        if (reduceMotion) return;
+        for (let i = 0; i < 6; i++) burst(innerWidth * Math.random(), innerHeight * (0.15 + Math.random() * 0.4));
+        ensureLoop();
+      }
+    };
+  })();
 
   function setSessionStatus(message) {
     byId('session-status').textContent = message;
@@ -229,13 +338,13 @@
         byId('start').firstChild.textContent = 'Tiếp tục';
         setSessionStatus('Đã khôi phục tiến trình đã lưu trên thiết bị này.');
       }
-      const savedScreen = ['welcome', 'board-screen', 'question-screen'].includes(session.screen)
+      const savedScreen = screens.includes(session.screen)
         ? session.screen
         : responses.size || completedTextPages.size ? 'board-screen' : 'welcome';
       current = Number.isInteger(session.current) && session.current >= 0 && session.current < questions.length
         ? session.current
         : 0;
-      if (savedScreen === 'question-screen') {
+      if (savedScreen === 'question-screen' || savedScreen === 'secret-screen') {
         if (questions[current].type === 'text') {
           openTextPage(current);
         } else {
@@ -294,6 +403,8 @@
 
   function showScreen(id) {
     screens.forEach(screen => { byId(screen).hidden = screen !== id; });
+    byId('app').classList.toggle('secret-mode', id === 'secret-screen');
+    if (id !== 'secret-screen') fireworks.stop();
     activeScreen = id;
     window.scrollTo(0, 0);
     saveSession();
@@ -308,15 +419,15 @@
       const tile = document.createElement('button');
       const isTextPage = question.type === 'text';
       const isDone = isTextPage ? completedTextPages.has(index) : responses.has(index);
-      tile.className = 'tile' + (isDone ? ' done' : '');
-      tile.setAttribute('aria-label', `${isTextPage ? 'Reflection' : 'Question'} ${index + 1}${isDone ? ', done' : ''}`);
+      tile.className = 'tile' + (isDone ? ' done' : '') + (isDone && isTextPage ? ' secret-done' : '');
+      tile.setAttribute('aria-label', `${isDone && isTextPage ? 'Secret event' : 'Question'} ${index + 1}${isDone ? ', done' : ''}`);
       const number = document.createElement('span');
       number.className = 'tile-num';
       number.textContent = String(index + 1).padStart(2, '0');
       const symbol = document.createElement('span');
       symbol.className = 'tile-symbol';
       symbol.setAttribute('aria-hidden', 'true');
-      symbol.textContent = isDone ? '\u2713' : '\u2197';
+      symbol.textContent = isDone ? (isTextPage ? '\u2605' : '\u2713') : '\u2197';
       tile.append(number, symbol);
       tile.addEventListener('click', () => {
         if (isTextPage) {
@@ -341,7 +452,6 @@
     stopTimer();
     current = index;
     const question = questions[index];
-    byId('mark-text-done').hidden = true;
     byId('time-left').textContent = 30;
     byId('timer').classList.remove('expiring');
     byId('timer').hidden = false;
@@ -386,25 +496,21 @@
     stopTimer();
     current = index;
     const item = questions[index];
-    byId('question-number').textContent = String(index + 1).padStart(2, '0');
-    byId('question-text').textContent = item.text;
-    byId('question-eyebrow').textContent = 'A moment to reflect';
-    byId('question-instruction').hidden = true;
-    byId('timer').hidden = true;
-    byId('answers').replaceChildren();
+    byId('secret-number').textContent = `Ô số ${String(index + 1).padStart(2, '0')}`;
+    byId('secret-text').textContent = item.text;
     const isDone = completedTextPages.has(index);
-    byId('feedback').textContent = isDone ? 'Marked as done.' : '';
-    byId('feedback').classList.remove('wrong');
-    byId('begin').hidden = true;
+    byId('secret-feedback').textContent = isDone ? 'Đã hoàn thành!' : '';
     byId('mark-text-done').hidden = isDone;
-    showScreen('question-screen');
+    showScreen('secret-screen');
+    fireworks.start();
   }
 
   function markTextPageDone() {
     completedTextPages.add(current);
     saveSession();
-    byId('feedback').textContent = 'Marked as done.';
+    byId('secret-feedback').textContent = 'Đã hoàn thành!';
     byId('mark-text-done').hidden = true;
+    fireworks.celebrate();
   }
 
   function showAnswer(index) {
@@ -431,6 +537,7 @@
   byId('begin').addEventListener('click', beginQuestion);
   byId('mark-text-done').addEventListener('click', markTextPageDone);
   byId('back').addEventListener('click', renderBoard);
+  byId('secret-back').addEventListener('click', renderBoard);
   byId('save-session').addEventListener('click', saveSession);
   byId('previous-page').addEventListener('click', () => { page--; saveSession(); renderBoard(); });
   byId('next-page').addEventListener('click', () => { page++; saveSession(); renderBoard(); });
