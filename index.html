@@ -58,7 +58,6 @@
     .answers { display:grid; gap:10px; }.answer { width:100%; min-height:70px; border:1px solid var(--line); border-radius:4px; background:rgba(255,255,255,.55); color:var(--ink); text-align:left; padding:12px 18px; display:flex; align-items:center; gap:18px; font-weight:600; }.answer:not(:disabled):hover { border-color:var(--green); background:var(--mint); }.answer:disabled { cursor:default; }.answer.correct { background:#c8e8d8; border-color:var(--green); }.answer.incorrect { background:#f6d8ca; border-color:#c96e50; }
     .answer-letter { width:36px; height:36px; flex:none; display:grid; place-items:center; background:var(--paper); border:1px solid var(--line); border-radius:3px; font:700 14px 'Space Grotesk',sans-serif; }
     .feedback { min-height:55px; padding-top:17px; font-weight:700; color:var(--green); }.feedback.wrong { color:#a7462b; }
-    .question-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
     .footer { width:88%; max-width:1200px; margin:0 auto; padding:22px 0; border-top:1px solid var(--line); display:flex; justify-content:space-between; color:#778a7d; }
     @media (max-width:700px) { .topbar { height:64px; }.top-label { display:none; } main { padding:38px 0; align-items:flex-start; }.welcome { grid-template-columns:1fr; gap:20px; }.welcome-art { min-height:260px; }.art-disc { width:260px; }.art-grid { gap:7px; }.art-grid span { font-size:22px; }.art-note { right:5%; bottom:5%; }.screen-head { align-items:start; flex-direction:column; }.board { gap:6px; }.tile { aspect-ratio:1; padding:7px; }.tile-num { font-size:16px; }.tile-symbol { font-size:12px; }.question-layout { grid-template-columns:1fr; gap:30px; }.question-side { display:flex; align-items:center; gap:15px; flex-wrap:wrap; }.question-side .eyebrow { width:100%; }.question-number { font-size:52px; margin:0; }.question-side .secondary { margin:0 0 0 auto; }.question-main h2 { font-size:30px; }.footer { font-size:10px; } }
     @media (max-width:380px) { .tile { padding:4px; }.tile-num { font-size:14px; }.tile-symbol { font-size:10px; } }
@@ -113,7 +112,7 @@
     <section class="screen" id="question-screen" hidden>
       <div class="question-layout">
         <div class="question-side"><div class="eyebrow">Câu hỏi của bạn</div><div class="question-number" id="question-number"></div><p class="muted" id="question-instruction">Chọn một câu trả lời.</p><div class="timer" id="timer"><strong id="time-left">30</strong><span>giây</span></div><button class="secondary" id="back">&#8592; Quay lại bảng</button></div>
-        <div class="question-main"><div class="eyebrow" id="question-eyebrow">Think it through</div><h2 id="question-text"></h2><div class="answers" id="answers"></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div><div class="question-actions"><button class="primary" id="begin">Begin</button></div></div>
+        <div class="question-main"><div class="eyebrow" id="question-eyebrow">Think it through</div><h2 id="question-text"></h2><div class="answers" id="answers"></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div></div>
       </div>
     </section>
     <section class="screen secret" id="secret-screen" hidden>
@@ -288,8 +287,7 @@
         questionOrder,
         page,
         screen: activeScreen,
-        current,
-        timerRunning: acceptingAnswer
+        current
       }));
       return true;
     } catch (error) {
@@ -349,7 +347,6 @@
           openTextPage(current);
         } else {
           openQuestion(current);
-          if (session.timerRunning && !responses.has(current)) beginQuestion();
         }
       } else if (savedScreen === 'board-screen') {
         renderBoard();
@@ -379,8 +376,6 @@
       byId('answers').querySelectorAll('button').forEach(button => { button.disabled = true; });
       byId('feedback').textContent = 'Time is up. Try again when you are ready.';
       byId('feedback').classList.add('wrong');
-      byId('begin').textContent = 'Try again';
-      byId('begin').hidden = false;
       saveSession();
     }
   }
@@ -395,7 +390,6 @@
     });
     byId('feedback').textContent = '';
     byId('feedback').classList.remove('wrong');
-    byId('begin').hidden = true;
     updateTimer();
     timerId = setInterval(updateTimer, 200);
     saveSession();
@@ -484,10 +478,7 @@
     if (responses.has(index)) {
       showAnswer(index);
     } else {
-      byId('feedback').textContent = '';
-      byId('feedback').classList.remove('wrong');
-      byId('begin').textContent = '30s bắt đầu';
-      byId('begin').hidden = false;
+      beginQuestion();
     }
     showScreen('question-screen');
   }
@@ -525,7 +516,6 @@
     const correct = responses.get(index) === question.answer;
     byId('feedback').textContent = correct ? 'Chính xác !!!' : `Sai rồi. Câu trả lời là ${String.fromCharCode(65 + question.answer)}.`;
     byId('feedback').classList.toggle('wrong', !correct);
-    byId('begin').hidden = true;
   }
 
   byId('home').addEventListener('click', event => {
@@ -534,7 +524,6 @@
     showScreen('welcome');
   });
   byId('start').addEventListener('click', renderBoard);
-  byId('begin').addEventListener('click', beginQuestion);
   byId('mark-text-done').addEventListener('click', markTextPageDone);
   byId('back').addEventListener('click', renderBoard);
   byId('secret-back').addEventListener('click', renderBoard);
