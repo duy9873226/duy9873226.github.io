@@ -7,7 +7,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
-    :root {--blue:#B4CBF0; --ink:#172d2a; --green:#245c4e; --mint:#c8e8d8; --paper:#f6f6ed; --yellow:#f4d45c; --orange:#ec8b65; --line:#b7c8bb; }
+    :root {--blue:#90e0ef; --ink:#172d2a; --green:#245c4e; --mint:#c8e8d8; --paper:#f6f6ed; --yellow:#f4d45c; --orange:#ec8b65; --line:#b7c8bb; }
     * { box-sizing:border-box; }
     [hidden] { display:none !important; }
     body { margin:0; color:var(--ink); background:var(--paper); font-family:'DM Sans',sans-serif; }
@@ -40,7 +40,7 @@
     .art-grid { width:68%; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; transform:rotate(-8deg); }
     .art-grid span { aspect-ratio:1; display:grid; place-items:center; background:var(--paper); border:1px solid var(--ink); border-radius:5px; font:700 29px 'Space Grotesk',sans-serif; box-shadow:3px 4px 0 var(--ink); }
     .art-grid span:nth-child(2),.art-grid span:nth-child(6) { background:var(--yellow); }.art-grid span:nth-child(4),.art-grid span:nth-child(9) { background:var(--orange); }.art-grid span:nth-child(7) { background:var(--green); color:white; }
-    .art-note { position:absolute; right:0; bottom:11%; background:var(--blue); border:1px solid var(--ink); padding:14px 18px; transform:rotate(5deg); font:700 14px 'Space Grotesk',sans-serif; }
+    .art-note { position:absolute; right:0; bottom:11%; background:var(--blue); padding:14px 18px; transform:rotate(5deg); font:700 14px 'Space Grotesk',sans-serif; }
     .screen-head { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:28px; }
     .screen-head h2 { font-size:clamp(32px, 3rem, 48px); line-height:1.05; margin-top:12px; }
     .muted { color:#647b6f; font-size:14px; line-height:1.5; }
@@ -93,7 +93,7 @@
       <div>
         <div class="eyebrow">Rung Chuông Vàng</div>
         <h1>Ôn Tập<br>Thiếu 1</h1>
-        <p class="intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. </p>
+        <p class="intro"> Chào mừng các bạn đến với ngày ôn tập hôm nay !!! </p>
         <button class="primary start" id="start">Yooooooo<span aria-hidden="true">&#8599;</span></button>
       </div>
       <div class="welcome-art" aria-hidden="true">
@@ -103,7 +103,7 @@
     </section>
     <section class="screen" id="board-screen" hidden>
       <div class="screen-head">
-        <div><div class="eyebrow">Lorem ipsum dolor sit amet</div><h2>Chọn câu hỏi tiếp theo</h2><p class="muted">Mỗi ô đều có một câu hỏi đang chờ bạn.</p></div>
+        <div><div class="eyebrow">Rung Chuông Vàng</div><h2>Chọn câu hỏi tiếp theo</h2><p class="muted">Mỗi ô đều có một câu hỏi đang chờ bạn.</p></div>
         <div class="stats"><div class="stat"><strong id="answered-count">0</strong><span>Đã trả lời</span></div><div class="stat"><strong id="score">0</strong><span>Đúng</span></div></div>
       </div>
       <div class="board" id="board" aria-label="Questions"></div>
@@ -119,7 +119,7 @@
       <div class="secret-card">
         <div class="secret-badge">&#10024; Secret Event &#10024;</div>
         <div class="secret-number" id="secret-number"></div>
-        <h2 class="secret-title">Sự kiện bí mật!</h2>
+        <h2 class="secret-title">Super Special Secret</h2>
         <p class="secret-text" id="secret-text"></p>
         <div class="secret-actions"><button class="secondary" id="secret-back">&#8592; Quay lại bảng</button><button class="primary" id="mark-text-done">Hoàn thành &#127881;</button></div>
         <div class="secret-feedback" id="secret-feedback" role="status" aria-live="polite"></div>
@@ -160,14 +160,14 @@
     { question: 'Qua câu chuyện ông Giô-suê, em học được điều gì khi được giao một nhiệm vụ khó khăn?', options: ['Từ chối vì sợ mình không làm được.', 'Tin tưởng vào Chúa, can đảm thực hiện nhiệm vụ và làm theo lời Chúa dạy.', 'Chỉ làm khi có người khác giúp đỡ.', 'Bỏ cuộc khi gặp khó khăn.'], answer: 1 },
     { question: 'Thiên Chúa đã hứa điều gì với ông Giô-suê?', options: ['Ban cho ông thật nhiều của cải.', 'Giúp ông trở thành người giàu có.', 'Luôn ở với ông, không bỏ rơi và không ruồng bỏ ông.', 'Cho ông quyền cai trị tất cả các dân tộc.'], answer: 2 },
     { question: 'Để dẫn dân Ít-ra-en vào Đất Hứa, Thiên Chúa truyền cho ông Giô-sêu phải làm gì?', options: ['Tự mình quyết định mọi việc.', 'Chỉ nghe theo ý kiến của mọi người.', 'Tránh mọi khó khăn và thử thách.', 'Can đảm bước đi trong đường lối Chúa, suy gẫm và giữ luật Ngài.'], answer: 3 },
-    { type: 'text', text: 'Chúc Mừng Bạn!' },
-    { type: 'text', text: 'Chúc Mừng Bạn!' },
-    { type: 'text', text: 'Chúc Mừng Bạn!' },
-    { type: 'text', text: 'Chúc Mừng Bạn!' },
-    { type: 'text', text: 'Chúc Mừng Bạn!' },
-    { type: 'text', text: 'Chúc Mừng Bạn!' },
-    { type: 'text', text: 'Chúc Mừng Bạn!' },
-    { type: 'text', text: 'Chúc Mừng Bạn!' },
+    { type: 'text', text: 'Chúc Mừng!' },
+    { type: 'text', text: 'Chúc Mừng!' },
+    { type: 'text', text: 'Chúc Mừng!' },
+    { type: 'text', text: 'Chúc Mừng!' },
+    { type: 'text', text: 'Chúc Mừng!' },
+    { type: 'text', text: 'Chúc Mừng!' },
+    { type: 'text', text: 'Chúc Mừng!' },
+    { type: 'text', text: 'Chúc Mừng!' },
   ];
 
   const pageSize = 36;
